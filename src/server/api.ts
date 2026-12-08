@@ -2,7 +2,14 @@
 // tout le travail est fait par les modules de src/server/.
 import { createServerFn } from '@tanstack/react-start'
 import { z } from 'zod'
-import { getJob, getRecipe, listRecipes, setFavorite } from './db'
+import {
+  ResetSettingsSchema,
+  getResetSettings,
+  nextResetTime,
+  saveResetSettings,
+  startAutoReset,
+} from './autoReset'
+import { deleteRecipe, getJob, getRecipe, listRecipes, setFavorite } from './db'
 import { UserFacingError } from './errors'
 import {
   addMenuToShopping,
@@ -101,14 +108,27 @@ export const setFavoriteFn = createServerFn({ method: 'POST' })
   .validator(z.object({ id: z.number().int(), favorite: z.boolean() }))
   .handler(async ({ data }) => setFavorite(data.id, data.favorite) ?? null)
 
+/** Supprime une recette. Le menu, la liste de courses et les imports liés sont nettoyés par la base. */
+export const deleteRecipeFn = createServerFn({ method: 'POST' })
+  .validator(z.object({ id: z.number().int() }))
+  .handler(async ({ data }) => ({ ok: deleteRecipe(data.id) }))
+
 /* ---------- Liste de courses ---------- */
 
+// Le vidage automatique (jeudi 18h) démarre au premier appel de ces fonctions :
+// vérifié d'abord, donc la liste affichée est toujours à jour.
 export const getShoppingListFn = createServerFn({ method: 'GET' }).handler(
-  async () => getShoppingList(),
+  async () => {
+    startAutoReset()
+    return getShoppingList()
+  },
 )
 
 export const getShoppingCountFn = createServerFn({ method: 'GET' }).handler(
-  async () => getShoppingCount(),
+  async () => {
+    startAutoReset()
+    return getShoppingCount()
+  },
 )
 
 /** Portions de la recette dans le menu, ou null si elle n'y est pas encore. */
@@ -172,7 +192,10 @@ export const removeExtraFn = createServerFn({ method: 'POST' })
 /* ---------- Menu de la semaine ---------- */
 
 export const getMenuPlanFn = createServerFn({ method: 'GET' }).handler(
-  async () => getMenuPlan(),
+  async () => {
+    startAutoReset()
+    return getMenuPlan()
+  },
 )
 
 /** Titres des recettes, pour remplir les listes de choix du planning. */
@@ -213,3 +236,27 @@ export const clearMenuPlanFn = createServerFn({ method: 'POST' }).handler(
 export const addMenuToShoppingFn = createServerFn({ method: 'POST' }).handler(
   async () => addMenuToShopping(),
 )
+
+/* ---------- Réglages ---------- */
+
+/** Réglages du vidage automatique, avec la date du prochain vidage (texte ISO ou null). */
+export const getSettingsFn = createServerFn({ method: 'GET' }).handler(
+  async () => {
+    startAutoReset()
+    const settings = getResetSettings()
+    return {
+      settings,
+      next: nextResetTime(new Date(), settings)?.toISOString() ?? null,
+    }
+  },
+)
+
+export const saveSettingsFn = createServerFn({ method: 'POST' })
+  .validator(ResetSettingsSchema)
+  .handler(async ({ data }) => {
+    const settings = saveResetSettings(data)
+    return {
+      settings,
+      next: nextResetTime(new Date(), settings)?.toISOString() ?? null,
+    }
+  })

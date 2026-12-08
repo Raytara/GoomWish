@@ -72,6 +72,12 @@ CREATE TABLE IF NOT EXISTS menu_plan (
   CHECK ((recipe_id IS NOT NULL) <> (label IS NOT NULL))
 );
 
+-- Petits réglages internes (date du dernier vidage automatique…)
+CREATE TABLE IF NOT EXISTS app_state (
+  key   TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
 -- État des articles de la liste : cochés ou retirés
 CREATE TABLE IF NOT EXISTS shopping_items (
   item_key TEXT PRIMARY KEY,

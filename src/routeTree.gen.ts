@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CoursesRouteImport } from './routes/courses'
 import { Route as ImportLinkRouteImport } from './routes/importLink'
 import { Route as NouvelleRecetteRouteImport } from './routes/nouvelleRecette'
+import { Route as ReglagesRouteImport } from './routes/reglages'
 import { Route as ModifierRecipeIdRouteImport } from './routes/modifier.$recipeId'
 import { Route as RecettesRecipeIdRouteImport } from './routes/recettes.$recipeId'
 
@@ -36,6 +37,11 @@ const NouvelleRecetteRoute = NouvelleRecetteRouteImport.update({
   path: '/nouvelleRecette',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReglagesRoute = ReglagesRouteImport.update({
+  id: '/reglages',
+  path: '/reglages',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ModifierRecipeIdRoute = ModifierRecipeIdRouteImport.update({
   id: '/modifier/$recipeId',
   path: '/modifier/$recipeId',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/courses': typeof CoursesRoute
   '/importLink': typeof ImportLinkRoute
   '/nouvelleRecette': typeof NouvelleRecetteRoute
+  '/reglages': typeof ReglagesRoute
   '/modifier/$recipeId': typeof ModifierRecipeIdRoute
   '/recettes/$recipeId': typeof RecettesRecipeIdRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/courses': typeof CoursesRoute
   '/importLink': typeof ImportLinkRoute
   '/nouvelleRecette': typeof NouvelleRecetteRoute
+  '/reglages': typeof ReglagesRoute
   '/modifier/$recipeId': typeof ModifierRecipeIdRoute
   '/recettes/$recipeId': typeof RecettesRecipeIdRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/courses': typeof CoursesRoute
   '/importLink': typeof ImportLinkRoute
   '/nouvelleRecette': typeof NouvelleRecetteRoute
+  '/reglages': typeof ReglagesRoute
   '/modifier/$recipeId': typeof ModifierRecipeIdRoute
   '/recettes/$recipeId': typeof RecettesRecipeIdRoute
 }
@@ -79,6 +88,7 @@ export interface FileRouteTypes {
     | '/courses'
     | '/importLink'
     | '/nouvelleRecette'
+    | '/reglages'
     | '/modifier/$recipeId'
     | '/recettes/$recipeId'
   fileRoutesByTo: FileRoutesByTo
@@ -87,6 +97,7 @@ export interface FileRouteTypes {
     | '/courses'
     | '/importLink'
     | '/nouvelleRecette'
+    | '/reglages'
     | '/modifier/$recipeId'
     | '/recettes/$recipeId'
   id:
@@ -95,6 +106,7 @@ export interface FileRouteTypes {
     | '/courses'
     | '/importLink'
     | '/nouvelleRecette'
+    | '/reglages'
     | '/modifier/$recipeId'
     | '/recettes/$recipeId'
   fileRoutesById: FileRoutesById
@@ -104,6 +116,7 @@ export interface RootRouteChildren {
   CoursesRoute: typeof CoursesRoute
   ImportLinkRoute: typeof ImportLinkRoute
   NouvelleRecetteRoute: typeof NouvelleRecetteRoute
+  ReglagesRoute: typeof ReglagesRoute
   ModifierRecipeIdRoute: typeof ModifierRecipeIdRoute
   RecettesRecipeIdRoute: typeof RecettesRecipeIdRoute
 }
@@ -138,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof NouvelleRecetteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reglages': {
+      id: '/reglages'
+      path: '/reglages'
+      fullPath: '/reglages'
+      preLoaderRoute: typeof ReglagesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/modifier/$recipeId': {
       id: '/modifier/$recipeId'
       path: '/modifier/$recipeId'
@@ -160,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   CoursesRoute: CoursesRoute,
   ImportLinkRoute: ImportLinkRoute,
   NouvelleRecetteRoute: NouvelleRecetteRoute,
+  ReglagesRoute: ReglagesRoute,
   ModifierRecipeIdRoute: ModifierRecipeIdRoute,
   RecettesRecipeIdRoute: RecettesRecipeIdRoute,
 }

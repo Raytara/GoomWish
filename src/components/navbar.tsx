@@ -1,5 +1,5 @@
 import { Link, getRouteApi, useRouterState } from '@tanstack/react-router'
-import { BookOpen, Download, ShoppingCart } from 'lucide-react'
+import { BookOpen, Download, Settings, ShoppingCart } from 'lucide-react'
 
 const tabs = [
   {
@@ -19,6 +19,12 @@ const tabs = [
     label: 'Courses',
     icon: ShoppingCart,
     match: (p: string) => p.startsWith('/courses'),
+  },
+  {
+    to: '/reglages',
+    label: 'Réglages',
+    icon: Settings,
+    match: (p: string) => p.startsWith('/reglages'),
   },
 ] as const
 
